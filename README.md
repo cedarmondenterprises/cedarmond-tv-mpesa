@@ -20,6 +20,21 @@ A simple, zero-dependency Cedarmond TV subscription checkout powered by the **Sa
    ```
 2. Open `http://127.0.0.1:3000` in your browser.
 
+## Run with Docker
+
+Using Docker Compose (works out-of-the-box in Demo Mode, or loads `.env` automatically when present):
+```bash
+docker compose up --build -d
+```
+
+Or with plain Docker:
+```bash
+docker build -t cedarmond-tv-mpesa .
+docker run -d --name cedarmond-tv-mpesa -p 3000:3000 cedarmond-tv-mpesa
+# With live Daraja credentials:
+# docker run -d --name cedarmond-tv-mpesa -p 3000:3000 --env-file .env cedarmond-tv-mpesa
+```
+
 ## Configure Real Daraja API Credentials
 
 1. Copy `.env.example` to `.env`:

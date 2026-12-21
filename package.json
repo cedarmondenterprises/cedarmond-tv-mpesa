@@ -1,0 +1,14 @@
+{
+  "name": "cedarmond-tv-mpesa",
+  "version": "1.0.0",
+  "description": "Simple Cedarmond TV subscription payment page using Safaricom M-Pesa Daraja API (STK Push)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

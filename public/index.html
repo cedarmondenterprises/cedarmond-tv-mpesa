@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cedarmond TV — Pay with M-Pesa</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="url(#cedarGrad)" />
+        <path d="M14 11.5L25 18L14 24.5V11.5Z" fill="#0B1020" />
+        <defs>
+          <linearGradient id="cedarGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#34D399" />
+            <stop offset="1" stop-color="#16A34A" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div>
+        <span class="brand-name">Cedarmond <strong>TV</strong></span>
+        <span class="brand-sub">Subscription Checkout</span>
+      </div>
+    </div>
+    <div id="envBadge" class="env-badge env-loading">Connecting…</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Lipa Na M-Pesa Online</p>
+      <h1>Renew your Cedarmond TV in seconds</h1>
+      <p class="hero-copy">
+        Pick a package, enter your Safaricom number, and approve the M-Pesa prompt directly on your phone.
+      </p>
+    </section>
+
+    <div id="demoNotice" class="demo-notice hidden" role="status">
+      <strong>Demo Mode Active:</strong> No live Daraja credentials are configured yet, so STK Push is simulated.
+      Payments auto-confirm after ~4 seconds. Numbers ending in <code>0000</code> simulate a cancellation.
+    </div>
+
+    <div class="checkout-grid">
+      <!-- Plans Column -->
+      <section class="panel" aria-labelledby="plansHeading">
+        <div class="panel-header">
+          <span class="step-pill">1</span>
+          <h2 id="plansHeading">Choose your plan</h2>
+        </div>
+        <div id="plansList" class="plans-list" role="radiogroup" aria-label="Cedarmond TV subscription plans">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </section>
+
+      <!-- Payment Column -->
+      <section class="panel checkout-panel" aria-labelledby="payHeading">
+        <div class="panel-header">
+          <span class="step-pill">2</span>
+          <h2 id="payHeading">Pay with M-Pesa</h2>
+        </div>
+
+        <form id="paymentForm" novalidate>
+          <div class="summary-box">
+            <div>
+              <span class="summary-label">Selected Plan</span>
+              <strong id="summaryPlanName">—</strong>
+            </div>
+            <div class="summary-amount">
+              <span class="summary-label">Total Due</span>
+              <strong id="summaryAmount">KES 0</strong>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="accountRef">Cedarmond Account / Smartcard <span class="optional">(optional)</span></label>
+            <input
+              id="accountRef"
+              name="accountRef"
+              type="text"
+              maxlength="12"
+              autocomplete="off"
+              placeholder="e.g. CTV10482"
+            />
+            <span class="hint">Used as the M-Pesa account reference (letters &amp; numbers, max 12).</span>
+          </div>
+
+          <div class="field">
+            <label for="phone">M-Pesa Phone Number</label>
+            <div class="phone-input-wrap">
+              <span class="phone-prefix">+254</span>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                inputmode="numeric"
+                required
+                placeholder="0712 345 678"
+              />
+            </div>
+            <span id="phoneHint" class="hint">Enter a Safaricom number (07XX or 01XX).</span>
+          </div>
+
+          <div id="formError" class="alert alert-error hidden" role="alert"></div>
+
+          <button id="payBtn" type="submit" class="btn-mpesa" disabled>
+            <span class="btn-text">Pay with M-Pesa</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+
+          <p class="security-note">
+            You will receive an M-Pesa prompt on your phone. Never share your M-Pesa PIN with anyone.
+          </p>
+        </form>
+
+        <!-- Transaction Status Panel -->
+        <div id="statusPanel" class="status-panel hidden" aria-live="polite">
+          <div id="statusIcon" class="status-icon status-pending"></div>
+          <h3 id="statusTitle">Waiting for M-Pesa PIN…</h3>
+          <p id="statusMessage" class="status-message"></p>
+
+          <dl id="receiptDetails" class="receipt-details hidden"></dl>
+
+          <div class="status-actions">
+            <button id="printReceiptBtn" type="button" class="btn-secondary hidden">Print Receipt</button>
+            <button id="resetBtn" type="button" class="btn-outline">Make Another Payment</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Cedarmond TV · Powered by Safaricom M-Pesa Daraja API</span>
+    <span id="shortcodeMeta"></span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

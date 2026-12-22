@@ -1,19 +1,21 @@
 services:
-  cedarmond-tv-mpesa:
+  app:
     build: .
     container_name: cedarmond-tv-mpesa
     restart: unless-stopped
     ports:
       - "${PORT:-3000}:3000"
+    env_file:
+      - path: .env
+        required: false
     environment:
+      NODE_ENV: "${NODE_ENV:-production}"
       HOST: "0.0.0.0"
       PORT: "3000"
-      MPESA_MOCK_MODE: "${MPESA_MOCK_MODE:-false}"
-      MPESA_ENV: "${MPESA_ENV:-sandbox}"
-      MPESA_CONSUMER_KEY: "${MPESA_CONSUMER_KEY:-}"
-      MPESA_CONSUMER_SECRET: "${MPESA_CONSUMER_SECRET:-}"
-      MPESA_SHORTCODE: "${MPESA_SHORTCODE:-174379}"
-      MPESA_PASSKEY: "${MPESA_PASSKEY:-}"
-      MPESA_TRANSACTION_TYPE: "${MPESA_TRANSACTION_TYPE:-CustomerPayBillOnline}"
-      MPESA_CALLBACK_URL: "${MPESA_CALLBACK_URL:-}"
-      MPESA_ACCOUNT_PREFIX: "${MPESA_ACCOUNT_PREFIX:-CEDARMOND}"
+      TRUST_PROXY: "${TRUST_PROXY:-true}"
+      DATABASE_URL: "${DATABASE_URL:-file:/data/cedarmond.db}"
+    volumes:
+      - cedarmond_data:/data
+
+volumes:
+  cedarmond_data:

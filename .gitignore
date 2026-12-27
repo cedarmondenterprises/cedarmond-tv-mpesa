@@ -1,13 +1,14 @@
-# Environment & secrets
-.env
-.env.*
-!.env.example
-
-# Dependencies & logs
 node_modules/
-npm-debug.log*
+dist/
+coverage/
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+.env.local
+.env.*.local
 *.log
-
-# OS / editor artifacts
 .DS_Store
 Thumbs.db

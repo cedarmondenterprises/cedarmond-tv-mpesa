@@ -1,0 +1,47 @@
+[
+  {
+    "id": "basic",
+    "name": "Cedarmond Basic",
+    "price": 499,
+    "period": "month",
+    "badge": null,
+    "description": "Essential entertainment for solo viewers on any screen.",
+    "features": [
+      "Full HD 1080p streaming",
+      "1 simultaneous screen",
+      "Live local TV & on-demand movies"
+    ],
+    "sortOrder": 1,
+    "active": true
+  },
+  {
+    "id": "family",
+    "name": "Cedarmond Family",
+    "price": 999,
+    "period": "month",
+    "badge": "Most Popular",
+    "description": "Sports, kids, news, and cinema for the whole household.",
+    "features": [
+      "4K Ultra HD where available",
+      "3 simultaneous screens",
+      "Live sports, kids & 7-day catch-up"
+    ],
+    "sortOrder": 2,
+    "active": true
+  },
+  {
+    "id": "vip",
+    "name": "Cedarmond VIP Annual",
+    "price": 9990,
+    "period": "year",
+    "badge": "Save 17%",
+    "description": "Twelve months of uninterrupted access at our lowest monthly rate.",
+    "features": [
+      "4K Ultra HD + Dolby Audio",
+      "4 simultaneous screens",
+      "All channels + offline downloads"
+    ],
+    "sortOrder": 3,
+    "active": true
+  }
+]
